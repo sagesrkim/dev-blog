@@ -1,0 +1,20 @@
+---
+title: "MDX를 개인 개발 DB로 쓰기"
+date: "2026-06-30"
+category: "Frontend"
+tags: ["Next.js", "MDX", "정적사이트"]
+summary: "frontmatter의 category·tags로 글을 분류하면 별도 DB 없이 검색 가능한 지식 베이스가 된다."
+---
+
+## 분류 = frontmatter
+
+각 글의 `category`(1개)와 `tags`(여러 개)만 정해두면, 빌드 시 이를 집계해
+카테고리/태그별 페이지를 정적으로 생성할 수 있다.
+
+```ts
+export function getPostsByTag(tag: string) {
+  return getAllPosts().filter((p) => p.tags.includes(tag));
+}
+```
+
+DB 서버도, 외부 서비스도 필요 없다. git이 곧 이력 관리다.
